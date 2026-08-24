@@ -1,0 +1,39 @@
+# Rust / Cargo
+/backend-rust/target/
+**/*.rs.bk
+backend-rust/pokedex.db
+
+# Java / Maven
+/backend-java/target/
+backend-java/pokedex.db
+*.class
+*.jar
+!**/src/**/*.jar
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Databases (generated/seeded at setup)
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+.mise/
+.env
+.env.*
