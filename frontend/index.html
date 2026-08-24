@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokeDex</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>PokeDex</h1>
+    <div class="controls">
+      <label>Response from:
+        <select id="backend">
+          <option value="http://localhost:8081">Rust (:8081)</option>
+          <option value="http://localhost:8082">Java (:8082)</option>
+        </select>
+      </label>
+      <input id="search" type="search" placeholder="Search by name or type…" />
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Pokemon</h2>
+      <table id="list">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Type</th><th>Species</th><th>Description</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Add a Pokemon</h2>
+      <form id="add-form">
+        <input name="name" placeholder="Name" required />
+        <input name="type" placeholder="Type" required />
+        <input name="species" placeholder="Species" required />
+        <input name="description" placeholder="Description" required />
+        <button type="submit">Add</button>
+        <button type="button" id="random-fill">Random fill</button>
+      </form>
+      <p id="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Call timings</h2>
+    <div id="console" class="console"></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+[tools]
+rust = "stable"
+java = "21"
+maven = "3.9"
+node = "20"
+
+[tasks.setup]
+description = "Install toolchains (rust, java, maven, node)"
+run = "mise install"
+
+[tasks.rust]
+description = "Run the Rust (Actix) backend on :8081"
+run = "cd backend-rust && cargo run"
+
+[tasks.java]
+description = "Run the Java (Spring Boot) backend on :8082"
+run = "cd backend-java && mvn -q spring-boot:run"
+
+[tasks.frontend]
+description = "Serve the SPA on http://localhost:5173"
+run = "cd frontend && node serve.js"
+
+[tasks.all]
+description = "Run Rust (:8081), Java (:8082) and the frontend (:5173) all at once"
+run = """
+set -e
+echo "Starting Rust (:8081), Java (:8082) and Frontend (:5173)…  (Ctrl-C to stop all)"
+( cd backend-rust && cargo run ) &
+( cd backend-java && mvn -q spring-boot:run ) &
+( cd frontend && node serve.js ) &
+wait
+"""
+
+[tasks.check]
+description = "Build both backends (type/compile check)"
+run = """
+cd backend-rust && cargo build
+cd backend-java && mvn -q -DskipTests package
+"""
