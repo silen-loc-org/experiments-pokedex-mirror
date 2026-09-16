@@ -1,0 +1,833 @@
+/* Cottagecore Aesthetic Theme for Pokédex & AutoBattler */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+    --bg-page: #faf6ef;
+    --bg-surface: #f4ece0;
+    --bg-card: #fbf8f2;
+    --bg-card-hover: #ffffff;
+    --border-soft: #e3d5c1;
+    --border-bold: #c6b297;
+    --text-main: #3d3024;
+    --text-muted: #726050;
+    --text-light: #9e8c7c;
+
+    --sage: #5b7c60;
+    --sage-dark: #435e47;
+    --sage-light: #e6ede7;
+    --rose: #b56060;
+    --rose-light: #f9ecec;
+    --butter: #c99335;
+    --butter-light: #fcf4e2;
+    --soil: #5a4432;
+    --soil-light: #ebe3dc;
+    --faded-blue: #557996;
+    --faded-blue-light: #e6eff5;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.85rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+
+    --shadow-soft: 0 4px 14px rgba(78, 60, 43, 0.06);
+    --shadow-hover: 0 8px 24px rgba(78, 60, 43, 0.12);
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-image: radial-gradient(#decbb5 0.75px, transparent 0.75px), radial-gradient(#decbb5 0.75px, #faf6ef 0.75px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    min-height: 100vh;
+}
+
+/* Cottagecore Header */
+.cottage-navbar {
+    background: rgba(247, 241, 230, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.brand-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--sage-light);
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--sage);
+    font-size: 1.3rem;
+}
+
+.brand-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--soil);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0;
+}
+
+.nav-tabs-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--bg-surface);
+    padding: 0.3rem 0.4rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-soft);
+}
+
+.cottage-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.cottage-tab:hover {
+    color: var(--soil);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.cottage-tab.active {
+    background: var(--bg-card);
+    color: var(--sage-dark);
+    border-color: var(--border-soft);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Cottagecore Search Box */
+.cottage-search-container {
+    max-width: 680px;
+    margin: 1.5rem auto 2rem;
+    padding: 0 1rem;
+}
+
+.search-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cottage-search-input {
+    width: 100%;
+    padding: 0.85rem 1.2rem 0.85rem 2.8rem;
+    font-size: 1.05rem;
+    font-family: inherit;
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: var(--shadow-soft);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cottage-search-input:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px var(--sage-light);
+}
+
+.search-icon-left {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.search-spinner {
+    position: absolute;
+    right: 1.2rem;
+    color: var(--sage);
+    font-size: 0.85rem;
+    display: none;
+}
+
+.htmx-request .search-spinner,
+.htmx-request.search-spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Type Filter Pills */
+.type-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+}
+
+.type-pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    transition: all 0.15s ease;
+}
+
+.type-pill:hover, .type-pill.active {
+    background: var(--soil);
+    color: #fff;
+    border-color: var(--soil);
+}
+
+/* Botanical Card Grid */
+.botanical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    padding: 0 1.5rem 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.specimen-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.specimen-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-bold);
+    background: var(--bg-card-hover);
+}
+
+.specimen-card::before {
+    content: "❀";
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--border-bold);
+    opacity: 0.5;
+}
+
+.specimen-id {
+    font-size: 0.8rem;
+    font-family: monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+}
+
+.specimen-img-frame {
+    width: 140px;
+    height: 140px;
+    margin: 0.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(230, 237, 231, 0.6) 0%, rgba(251, 248, 242, 0) 70%);
+    border-radius: 50%;
+}
+
+.specimen-img {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(60, 48, 36, 0.15));
+    transition: transform 0.2s ease;
+}
+
+.specimen-card:hover .specimen-img {
+    transform: scale(1.06);
+}
+
+.specimen-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin: 0.4rem 0 0.3rem;
+}
+
+.types-badge-list {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.type-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+
+/* Type Color Variations (Cottagecore Palette) */
+.type-grass { background: #e3ede3; color: #2e5c33; border-color: #bad3bc; }
+.type-poison { background: #f3e6f5; color: #693273; border-color: #d9bcdb; }
+.type-fire { background: #fbeee6; color: #8f3819; border-color: #f1cbba; }
+.type-water { background: #e6f0f8; color: #28557d; border-color: #bad5ec; }
+.type-electric { background: #fdf8e2; color: #78620e; border-color: #faeab0; }
+.type-ice { background: #eaf5f7; color: #2b6169; border-color: #bde0e5; }
+.type-fighting { background: #f6e8e8; color: #782828; border-color: #e5bebe; }
+.type-ground { background: #f6eee5; color: #694f30; border-color: #e2ccb4; }
+.type-flying { background: #eeeaf8; color: #4e3d7a; border-color: #d2c8ee; }
+.type-psychic { background: #faeaf1; color: #872652; border-color: #f2c0d5; }
+.type-bug { background: #eff3df; color: #4e6118; border-color: #d1dcab; }
+.type-rock { background: #ede8dc; color: #5c5237; border-color: #d4cbb3; }
+.type-ghost { background: #eae6f2; color: #4c396e; border-color: #c9bfdc; }
+.type-dragon { background: #eaeaf8; color: #35357a; border-color: #c4c4ea; }
+.type-steel { background: #eceff2; color: #425261; border-color: #cbcfd4; }
+.type-normal { background: #f2eee8; color: #575249; border-color: #d8cfc3; }
+.type-fairy { background: #fbeef4; color: #7a325a; border-color: #f5c8df; }
+
+/* Quick Stat Preview in Card */
+.stat-mini-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--border-soft);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.stat-mini-item strong {
+    color: var(--soil);
+    margin-left: 0.2rem;
+}
+
+/* Cottagecore Specimen Detail Page & Modal */
+.specimen-detail-container {
+    max-width: 860px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+}
+
+.specimen-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.specimen-back-btn, .specimen-nav-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--soil);
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.specimen-back-btn:hover, .specimen-nav-arrow:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-bold);
+    color: var(--sage-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.specimen-page-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-bold);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+.specimen-detail-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1.5px dashed var(--border-soft);
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 36, 26, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.specimen-modal {
+    background: var(--bg-card);
+    border: 2px solid var(--border-bold);
+    border-radius: var(--radius-xl);
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(45, 36, 26, 0.25);
+    position: relative;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+    background: var(--rose-light);
+    color: var(--rose);
+    border-color: var(--rose);
+}
+
+.specimen-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    border-bottom: 2px solid var(--border-soft);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.specimen-header-art {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(60, 48, 36, 0.2));
+}
+
+.specimen-intro {
+    flex: 1;
+    min-width: 240px;
+}
+
+.specimen-field-number {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: var(--sage);
+    margin: 0;
+}
+
+.specimen-modal-title {
+    font-size: 2rem;
+    color: var(--soil);
+    margin: 0.1rem 0 0.4rem;
+}
+
+.specimen-genus {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+}
+
+.specimen-quote-box {
+    background: var(--butter-light);
+    border-left: 4px solid var(--butter);
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-style: italic;
+    color: var(--soil);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Stat Progress Bars */
+.stat-bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 1.75rem;
+}
+
+.stat-bar-row {
+    display: grid;
+    grid-template-columns: 100px 45px 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.stat-num {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--soil);
+    text-align: right;
+}
+
+.stat-progress-track {
+    height: 10px;
+    background: var(--border-soft);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.stat-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--sage), var(--butter));
+}
+
+/* Moves Table */
+.moves-journal-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-size: 0.85rem;
+}
+
+.moves-journal-table th {
+    background: var(--bg-surface);
+    color: var(--soil);
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--border-soft);
+}
+
+.moves-journal-table td {
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text-main);
+}
+
+.moves-journal-table tr:last-child td {
+    border-bottom: none;
+}
+
+.moves-journal-table tr:hover td {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Battler Coming Soon */
+.battler-hero {
+    max-width: 820px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 2px dashed var(--border-bold);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.coming-soon-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    background: var(--rose-light);
+    color: var(--rose);
+    border: 1.5px solid var(--rose);
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+}
+
+.battler-title {
+    font-size: 2.4rem;
+    color: var(--soil);
+    margin: 0 0 1rem;
+}
+
+.battler-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+}
+
+.feature-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    text-align: left;
+    margin-top: 1.5rem;
+}
+
+.feature-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+}
+
+.feature-box h4 {
+    margin: 0 0 0.4rem;
+    color: var(--soil);
+    font-size: 1.05rem;
+}
+
+.feature-box p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Debug View & Admin Guard */
+.debug-wrapper {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.otp-box {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.otp-input {
+    width: 2.7rem;
+    height: 3.4rem;
+    font-size: 1.75rem;
+    text-align: center;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-bold);
+    background: #fff;
+    color: var(--soil);
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.cottage-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.cottage-btn-primary {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage-dark);
+}
+
+.cottage-btn-primary:hover {
+    background: var(--sage-dark);
+}
+
+.cottage-btn-secondary {
+    background: var(--bg-surface);
+    color: var(--soil);
+    border-color: var(--border-bold);
+}
+
+.cottage-btn-secondary:hover {
+    background: #fff;
+}
+
+.cottage-btn-danger {
+    background: var(--rose-light);
+    color: var(--rose);
+    border-color: var(--rose);
+}
+
+.cottage-btn-danger:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
+/* Database Inspector Table */
+.db-panel-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.db-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 2px solid var(--border-soft);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.db-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    margin-top: 1rem;
+}
+
+.db-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+
+.db-grid-table th {
+    background: var(--bg-surface);
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1.5px solid var(--border-bold);
+    color: var(--soil);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.db-grid-table td {
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--border-soft);
+    white-space: nowrap;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.db-grid-table tr:hover td {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* Empty State / Notice */
+.empty-notice {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+
+.empty-notice-icon {
+    font-size: 2.5rem;
+    color: var(--border-bold);
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .cottage-navbar {
+        padding: 0.6rem 1rem;
+    }
+    .brand-title {
+        font-size: 1.25rem;
+    }
+    .botanical-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1rem;
+        padding: 0 1rem 2rem;
+    }
+    .specimen-modal,
+    .specimen-page-card {
+        padding: 1.25rem;
+    }
+    .specimen-detail-container {
+        padding: 0 1rem;
+        margin: 1rem auto 2.5rem;
+    }
+}

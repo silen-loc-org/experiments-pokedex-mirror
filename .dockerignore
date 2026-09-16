@@ -1,0 +1,7 @@
+target
+.git
+.mise
+*.db
+*.sqlite
+*.duckdb
+*.duckdb.wal

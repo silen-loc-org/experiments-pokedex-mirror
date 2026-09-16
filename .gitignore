@@ -19,8 +19,14 @@ yarn-error.log*
 
 # Databases (generated/seeded at setup)
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.duckdb
+*.duckdb.wal
 
 # IDE / editor
 .idea/
@@ -37,3 +43,10 @@ Thumbs.db
 .mise/
 .env
 .env.*
+assets/*kanto*.json
+*kanto*.json
+
+
+# Added by cargo
+
+/target
